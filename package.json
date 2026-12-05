@@ -1,0 +1,13 @@
+{
+  "name": "practice-room",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Instrument practice trainer — metronome, practice timer and practice log in plain HTML, CSS and JavaScript.",
+  "scripts": {
+    "dev": "live-server --port=3000 --host=0.0.0.0 --no-browser --watch=css,js,index.html",
+    "start": "live-server --port=3000 --host=0.0.0.0 --no-browser"
+  },
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  }
+}

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Practice Room — a simple instrument practice trainer with a metronome, practice timer and practice log." />
+  <title>Practice Room — Instrument Practice Trainer</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">♪</span>
+      <div>
+        <h1>Practice Room</h1>
+        <p class="tagline">Metronome, timer and practice log</p>
+      </div>
+    </div>
+
+    <label class="field instrument-field">
+      <span>Instrument</span>
+      <select id="instrument">
+        <option value="Piano">Piano</option>
+        <option value="Guitar">Guitar</option>
+        <option value="Violin">Violin</option>
+        <option value="Drums">Drums</option>
+        <option value="Flute">Flute</option>
+        <option value="Saxophone">Saxophone</option>
+      </select>
+    </label>
+  </header>
+
+  <main>
+    <section class="panel-grid">
+      <!-- Practice timer -->
+      <section class="card timer-card" aria-labelledby="timer-heading">
+        <header class="card-header">
+          <h2 id="timer-heading">Practice timer</h2>
+          <span class="badge" id="timer-state">Ready</span>
+        </header>
+
+        <p class="timer-display" id="timer-display" role="timer" aria-live="off">00:00:00</p>
+        <p class="timer-sub" id="timer-sub">Pick your instrument and start playing.</p>
+
+        <div class="button-row">
+          <button type="button" class="btn btn-primary" id="timer-toggle">Start</button>
+          <button type="button" class="btn btn-ghost" id="timer-reset" disabled>Reset</button>
+          <button type="button" class="btn btn-ghost" id="timer-save" disabled>Save session</button>
+        </div>
+      </section>
+
+      <!-- Metronome -->
+      <section class="card metro-card" aria-labelledby="metro-heading">
+        <header class="card-header">
+          <h2 id="metro-heading">Metronome</h2>
+          <span class="badge" id="metro-state">Stopped</span>
+        </header>
+
+        <div class="bpm-row">
+          <button type="button" class="btn btn-step" id="bpm-down" aria-label="Decrease tempo by 5">−</button>
+          <div class="bpm-readout">
+            <output id="bpm-value" for="bpm">90</output>
+            <span>BPM</span>
+          </div>
+          <button type="button" class="btn btn-step" id="bpm-up" aria-label="Increase tempo by 5">+</button>
+        </div>
+
+        <input type="range" id="bpm" min="40" max="200" step="1" value="90" aria-label="Tempo in beats per minute" />
+
+        <div class="metro-controls">
+          <label class="field">
+            <span>Beats per bar</span>
+            <select id="beats">
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4" selected>4</option>
+              <option value="6">6</option>
+            </select>
+          </label>
+          <button type="button" class="btn btn-ghost" id="tap-tempo">Tap tempo</button>
+        </div>
+
+        <div class="beat-dots" id="beat-dots" aria-hidden="true"></div>
+
+        <button type="button" class="btn btn-primary btn-wide" id="metro-toggle">Start metronome</button>
+      </section>
+    </section>
+
+    <!-- Statistics -->
+    <section class="stats-grid" aria-label="Practice statistics">
+      <article class="stat-card">
+        <span class="stat-label">Total practice</span>
+        <strong class="stat-value" id="stat-total">0s</strong>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Sessions</span>
+        <strong class="stat-value" id="stat-count">0</strong>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Last 7 days</span>
+        <strong class="stat-value" id="stat-week">0s</strong>
+      </article>
+    </section>
+
+    <!-- Practice log -->
+    <section class="card log-card" aria-labelledby="log-heading">
+      <header class="card-header">
+        <h2 id="log-heading">Practice log</h2>
+        <span class="badge" id="log-count">0 sessions</span>
+      </header>
+
+      <ul class="log-list" id="log-list"></ul>
+      <p class="empty" id="log-empty">No sessions yet. Run the timer and save your first practice.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Sessions are saved in this browser only — no account needed.
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
